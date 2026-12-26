@@ -1,4 +1,5 @@
 // --- Core Application Logic & UI Handlers ---
+
 function handleLogin(e) {
     e.preventDefault();
     window.location.href = 'admin.html';
@@ -10,28 +11,100 @@ function logout() {
     }
 }
 
-document.addEventListener("DOMContentLoaded", function() {
-    const currentPage = window.location.pathname.split("/").pop();
+document.addEventListener("DOMContentLoaded", function () {
+    // 1. ضمان وجود روابط المحررين (الأبيض والأسود + الملون) في القائمة الجانبية تلقائياً دون تكرار
+    ensureEditorLinksInSidebar();
+
+    // 2. تفعيل الرابط النشط في القائمة الجانبية
+    const currentPage = window.location.pathname.split("/").pop() || 'index.html';
     document.querySelectorAll('.sidebar-menu a').forEach(link => {
-        if (link.getAttribute('href') === currentPage) {
+        const href = link.getAttribute('href');
+        if (href === currentPage) {
             link.classList.add('active');
         }
     });
 
+    // 3. عرض جدول المواطنين في حال وجوده بالصفحة
     const tableBody = document.getElementById('table-body');
     if (tableBody && typeof getCitizensData === 'function') {
         renderCitizensTable();
     }
 });
 
-function renderCitizensTable() {
+/**
+ * يضيف رابطي محرر الوثائق (النسخة العادية للطباعة والنسخة الملونة للإيميلات و PDF)
+ * إلى القائمة الجانبية إن لم يكونا مضافَين مسبقاً في ملف HTML.
+ */
+function ensureEditorLinksInSidebar() {
+    const menu = document.querySelector('.sidebar-menu');
+    if (!menu) return;
+
+    const hasBWEditor = !!menu.querySelector('a[href="editor.html"]');
+    const hasColoredEditor = !!menu.querySelector('a[href="editor_colored.html"]');
+
+    if (!hasBWEditor && !hasColoredEditor) {
+        const divider = document.createElement('li');
+        divider.className = 'sidebar-divider';
+        menu.appendChild(divider);
+
+        const title = document.createElement('li');
+        title.className = 'sidebar-section-title';
+        title.textContent = 'تحرير الوثائق والبرقيات';
+        menu.appendChild(title);
+    }
+
+    if (!hasBWEditor) {
+        const liBW = document.createElement('li');
+        liBW.innerHTML = `
+            <a href="editor.html">
+                <span>🖨️ محرر الطباعة</span>
+                <span class="sidebar-badge badge-bw">أبيض وأسود</span>
+            </a>
+        `;
+        menu.appendChild(liBW);
+    }
+
+    if (!hasColoredEditor) {
+        const liColor = document.createElement('li');
+        liColor.innerHTML = `
+            <a href="editor_colored.html" class="editor-colored-link">
+                <span>🎨 المحرر الملون</span>
+                <span class="sidebar-badge badge-color">PDF / إيميل</span>
+            </a>
+        `;
+        menu.appendChild(liColor);
+    }
+}
+
+function renderCitizensTable(filterText = '') {
     const tableBody = document.getElementById('table-body');
-    if (!tableBody) return;
+    if (!tableBody || typeof getCitizensData !== 'function') return;
+
     tableBody.innerHTML = '';
-    const citizens = getCitizensData();
-    
+    const query = (filterText || '').trim().toLowerCase();
+    const citizens = getCitizensData().filter(c => {
+        if (!query) return true;
+        return (
+            String(c.id || '').toLowerCase().includes(query) ||
+            String(c.nameAr || '').toLowerCase().includes(query) ||
+            String(c.nameFr || '').toLowerCase().includes(query) ||
+            String(c.passport || '').toLowerCase().includes(query)
+        );
+    });
+
+    if (citizens.length === 0) {
+        const emptyRow = document.createElement('tr');
+        emptyRow.innerHTML = `
+            <td colspan="6" style="text-align: center; padding: 25px; color: #64748b;">
+                لا توجد بيانات مطابقة حالياً.
+            </td>
+        `;
+        tableBody.appendChild(emptyRow);
+        return;
+    }
+
     citizens.forEach(c => {
-        let tr = document.createElement('tr');
+        const tr = document.createElement('tr');
         tr.innerHTML = `
             <td>${c.id}</td>
             <td><b>${c.nameAr}</b><br><small style="color:#64748b;">${c.nameFr}</small></td>
@@ -45,4 +118,3 @@ function renderCitizensTable() {
         `;
         tableBody.appendChild(tr);
     });
-}
