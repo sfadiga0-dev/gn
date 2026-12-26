@@ -3,211 +3,384 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>محرر الوثائق القنصلية</title>
+    <title>محرر الوثائق القنصلية — نسخة الطباعة (أبيض وأسود)</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap');
+
         :root {
             --panel-width: 340px;
-            --primary: #0097e6;
-            --secondary: #2f3640;
-            --success: #44bd32;
-            --danger: #e84118;
-            --word-color: #273c75;
-            --bg-color: #e0e5ec;
-            --paper-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --red: #CE1126;
+            --yellow: #FCD116;
+            --green: #009460;
+            --primary: #0284c7;
+            --secondary: #1e293b;
+            --success: #009460;
+            --danger: #CE1126;
+            --word-color: #1e3a8a;
+            --bg-color: #e2e8f0;
+            --paper-shadow: 0 12px 35px rgba(15, 23, 42, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         body {
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
             background-color: var(--bg-color);
             display: flex;
+            color: #1e293b;
         }
 
         /* تنسيقات اللوحة الجانبية المُحسنة */
         #control-panel {
             width: var(--panel-width);
-            background: var(--secondary);
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
             color: white;
             height: 100vh;
             position: fixed;
             top: 0;
             left: 0;
             overflow-y: auto;
-            padding: 25px 20px;
-            box-sizing: border-box;
+            padding: 0 0 25px 0;
             z-index: 100;
-            box-shadow: 2px 0 15px rgba(0,0,0,0.2);
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.25);
         }
 
-        /* سكرول بار مخصص للوحة الجانبية */
+        .panel-guinea-strip {
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(
+                to right,
+                var(--red) 0%,
+                var(--red) 33.33%,
+                var(--yellow) 33.33%,
+                var(--yellow) 66.66%,
+                var(--green) 66.66%,
+                var(--green) 100%
+            );
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .panel-inner {
+            padding: 18px 18px 10px 18px;
+        }
+
         #control-panel::-webkit-scrollbar { width: 6px; }
-        #control-panel::-webkit-scrollbar-thumb { background: #718093; border-radius: 4px; }
+        #control-panel::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
 
-        .panel-section { 
-            background: rgba(255,255,255,0.05); 
-            padding: 15px; 
+        .mode-badge {
+            text-align: center;
+            padding: 9px 12px;
             border-radius: 8px;
-            margin-bottom: 20px; 
-            border: 1px solid rgba(255,255,255,0.1);
+            font-size: 12.5px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            background: rgba(255,255,255,0.09);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #f8fafc;
         }
-        .panel-section h3 { 
-            margin-top: 0; 
-            font-size: 15px; 
-            border-bottom: 2px solid rgba(255,255,255,0.1); 
-            padding-bottom: 10px; 
-            color: #f5f6fa; 
+
+        .panel-section {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        .panel-section h3 {
+            margin: 0 0 12px 0;
+            font-size: 14.5px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            padding-bottom: 8px;
+            color: #f8fafc;
             display: flex;
             align-items: center;
             gap: 8px;
         }
-        
-        .editor-btn { 
-            display: inline-flex; 
+
+        .editor-btn {
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 10px 12px; 
-            margin: 4px 2px; 
-            border: none; 
-            border-radius: 6px; 
-            cursor: pointer; 
-            font-family: inherit; 
-            font-size: 13px; 
-            font-weight: 600;
-            text-align: center; 
-            box-sizing: border-box; 
-            transition: all 0.3s ease; 
+            gap: 6px;
+            padding: 10px 12px;
+            margin: 3px 0;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.22s ease;
         }
-        .editor-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+
+        .editor-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.24);
+            filter: brightness(1.07);
+        }
+
         .editor-btn:active { transform: translateY(0); }
-        
+
         .btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
-        .btn-lang { background: #718093; color: white; flex-grow: 1; opacity: 0.8; }
-        .btn-lang.active { background: var(--success); opacity: 1; box-shadow: 0 0 10px rgba(68, 189, 50, 0.4); }
+        .btn-lang { background: #475569; color: white; flex-grow: 1; opacity: 0.85; }
+        .btn-lang.active {
+            background: var(--success);
+            opacity: 1;
+            box-shadow: 0 0 12px rgba(0, 148, 96, 0.45);
+        }
         .btn-primary { background: var(--primary); color: white; }
         .btn-word { background: var(--word-color); color: white; }
-        
-        .editor-select { 
-            width: 100%; 
-            padding: 10px; 
-            margin-bottom: 10px; 
-            border-radius: 6px; 
-            border: 1px solid #dcdde1; 
-            font-family: inherit; 
-            font-size: 13px; 
-            outline: none;
-            transition: border-color 0.3s;
-        }
-        .editor-select:focus { border-color: var(--primary); }
-        
+        .btn-back { background: var(--danger); color: white; width: 100%; }
+        .btn-switch { background: linear-gradient(90deg, #CE1126 0%, #c49b0b 50%, #009460 100%); color: #fff; width: 100%; margin-top: 6px; }
+
+        .editor-select,
         .form-input {
             width: 100%;
-            padding: 9px 12px;
-            margin-bottom: 10px;
-            border: 1px solid #dcdde1;
-            border-radius: 6px;
-            font-size: 12.5px;
-            box-sizing: border-box;
+            padding: 9px 11px;
+            margin-bottom: 9px;
+            border-radius: 7px;
+            border: 1px solid #cbd5e1;
             font-family: inherit;
-            transition: all 0.3s;
+            font-size: 12.5px;
+            outline: none;
+            background: #ffffff;
+            color: #1e293b;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
-        .form-input:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(0, 151, 230, 0.2); outline: none; }
+
+        .editor-select:focus,
+        .form-input:focus {
+            border-color: var(--yellow);
+            box-shadow: 0 0 0 2px rgba(252, 209, 22, 0.28);
+        }
+
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 13px;
+            color: #e2e8f0;
+            cursor: pointer;
+            margin-bottom: 8px;
+            user-select: none;
+        }
+
+        .toggle-row:last-child { margin-bottom: 0; }
+        .toggle-row input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--green);
+            cursor: pointer;
+        }
 
         /* تنسيقات شريط الأدوات العلوي المُحسنة */
         .word-toolbar {
-            position: fixed; 
-            top: 0; 
-            left: var(--panel-width); 
-            right: 0; 
-            height: 60px; 
-            background-color: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(5px);
-            border-bottom: 1px solid #dcdde1; 
-            display: flex; 
-            align-items: center; 
-            padding: 0 20px; 
-            gap: 10px; 
+            position: fixed;
+            top: 0;
+            left: var(--panel-width);
+            right: 0;
+            height: 58px;
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid #cbd5e1;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 0 18px;
+            gap: 7px;
             z-index: 99;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
         }
-        .word-toolbar button, .word-toolbar select { 
-            padding: 8px 12px; 
-            background: #f5f6fa; 
-            border: 1px solid #dcdde1; 
-            border-radius: 6px; 
-            cursor: pointer; 
-            font-size: 14px; 
-            transition: all 0.2s;
+
+        .word-toolbar button,
+        .word-toolbar select {
+            padding: 6px 10px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-family: inherit;
+            color: #1e293b;
+            transition: all 0.18s;
         }
-        .word-toolbar button:hover { background: var(--danger); color: white; border-color: var(--danger); transform: translateY(-1px); }
-        .tool-separator { color: #bdc3c7; margin: 0 5px; font-weight: 300; }
-        
-        /* تنسيقات الورقة ومساحة العمل المُحسنة */
-        #paper-container { 
-            margin-left: var(--panel-width); 
-            flex-grow: 1; 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-            padding: 85px 20px 40px 20px; 
-            min-height: 100vh; 
-            box-sizing: border-box;
+
+        .word-toolbar button:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
         }
-        
-        #paper { 
-            width: 210mm; 
-            min-height: 297mm; 
-            background-color: #ffffff; 
-            box-shadow: var(--paper-shadow); 
-            padding: 12mm 15mm 15mm 15mm; 
-            box-sizing: border-box; 
-            outline: none; 
-            position: relative; 
-            z-index: 1;
-            display: flex; 
+
+        .color-picker-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 8px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .color-picker-wrap input[type="color"] {
+            border: none;
+            width: 22px;
+            height: 22px;
+            padding: 0;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .tool-separator {
+            color: #cbd5e1;
+            margin: 0 2px;
+            font-weight: 300;
+        }
+
+        /* تنسيقات الورقة ومساحة العمل */
+        #paper-container {
+            margin-left: var(--panel-width);
+            flex-grow: 1;
+            display: flex;
             flex-direction: column;
-            font-size: 11.5pt; 
-            line-height: 1.5;
-            border-radius: 2px;
+            align-items: center;
+            padding: 80px 24px 45px 24px;
+            min-height: 100vh;
+        }
+
+        #paper {
+            width: 210mm;
+            min-height: 297mm;
+            background-color: #ffffff;
+            box-shadow: var(--paper-shadow);
+            padding: 12mm 16mm 14mm 16mm;
+            outline: none;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            font-size: 11.5pt;
+            line-height: 1.6;
+            border-radius: 3px;
+            overflow: hidden;
         }
 
         /* العلامة المائية */
-        #paper::before {
-            content: "";
+        .paper-watermark {
             position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background-image: url('image_5321dee.png');
-            background-position: center 50%;
-            background-repeat: no-repeat;
-            background-size: 60%; 
-            opacity: 0.08; 
-            z-index: -1;
-            pointer-events: none; 
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 58%;
+            max-width: 125mm;
+            height: auto;
+            z-index: 0;
+            pointer-events: none;
+            user-select: none;
         }
 
-        .letterhead-header { 
-            text-align: center; 
-            border-bottom: 2px solid #2c3e50; 
-            padding-bottom: 10px; 
-            margin-bottom: 20px; 
+        .colored-watermark {
+            opacity: 0.075;
         }
-        #header-image { 
-            width: 100%; 
-            max-width: 100%; 
-            height: auto; 
-            max-height: 190px; 
+
+        .bw-watermark {
+            opacity: 0.08;
+            filter: grayscale(100%);
+        }
+
+        /* الترويسة */
+        .letterhead-header {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        #header-image {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            max-height: 185px;
             object-fit: contain;
-            display: block; 
-            margin: 0 auto; 
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* خط علم غينيا الزخرفي للنسخة الملونة */
+        .guinea-flag-divider {
+            width: 100%;
+            border-radius: 3px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+        }
+
+        .guinea-subline {
+            height: 1px;
+            width: 100%;
+            margin-top: 3px;
+            background: linear-gradient(to right, rgba(206,17,38,0.35), rgba(212,175,55,0.6), rgba(0,148,96,0.35));
+        }
+
+        /* خط مزدوج كلاسيكي لنسخة الأبيض والأسود */
+        .bw-double-divider {
+            margin-top: 10px;
+            border-top: 2.5px solid #111111;
+            border-bottom: 1px solid #444444;
+            height: 5px;
+        }
+
+        /* الترويسة البديلة في حال عدم العثور على الصورة */
+        .fallback-letterhead {
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 4px 0;
+        }
+
+        .fallback-letterhead .col-fr {
+            width: 38%;
+            text-align: center;
+            direction: ltr;
+            font-family: 'Times New Roman', serif;
+            font-size: 10pt;
+            line-height: 1.35;
+        }
+
+        .fallback-letterhead .col-ar {
+            width: 38%;
+            text-align: center;
+            direction: rtl;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 10.5pt;
+            line-height: 1.45;
+        }
+
+        .fallback-letterhead .col-emblem img {
+            height: 98px;
+            width: auto;
         }
 
         .rtl { direction: rtl; text-align: right; }
         .ltr { direction: ltr; text-align: left; }
-        
-        .document-body { 
-            flex-grow: 1; 
-            outline: none; 
-        } 
+
+        .document-body {
+            position: relative;
+            z-index: 2;
+            flex-grow: 1;
+            outline: none;
+        }
+
         .document-body p {
             margin-top: 0;
             margin-bottom: 10px;
@@ -217,46 +390,89 @@
         .attestation-table {
             width: 100%;
             border-collapse: collapse;
-            margin: 20px 0;
+            margin: 18px 0;
         }
+
         .attestation-table td {
-            padding: 8px 0;
+            padding: 8px 4px;
             vertical-align: top;
             font-size: 11pt;
-            border-bottom: 1px dashed #ecf0f1;
+            border-bottom: 1px dashed #cbd5e1;
         }
-        
+
         /* التوقيع */
         .signature-wrapper {
-            margin-top: 30px;
+            position: relative;
+            z-index: 2;
+            margin-top: 28px;
+            margin-bottom: 14px;
             width: 100%;
             page-break-inside: avoid;
         }
+
         .signature-content {
             display: inline-block;
             text-align: center;
-            font-size: 13.5pt;
+            font-size: 13pt;
             font-weight: bold;
-            line-height: 1.4;
-            color: #2c3e50;
+            line-height: 1.45;
+            color: #1e293b;
         }
 
-        /* إعدادات الطباعة */
+        /* تذييل الورقة */
+        .paper-footer {
+            position: relative;
+            z-index: 2;
+            margin-top: auto;
+            padding-top: 10px;
+            text-align: center;
+        }
+
+        .footer-info {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 8.8pt;
+            color: #475569;
+            font-family: 'Times New Roman', 'Tajawal', serif;
+            direction: ltr;
+        }
+
+        /* إعدادات الطباعة وحفظ PDF */
         @media print {
-            body { background-color: #fff; }
-            #control-panel, .word-toolbar, .no-print-btn { display: none !important; }
-            #paper-container { margin: 0 !important; padding: 0 !important; width: 100%; display: block; }
-            #paper { 
-                box-shadow: none !important; 
-                width: 100% !important; 
-                height: 100% !important;
-                min-height: 297mm !important;
-                padding: 6mm 10mm !important; 
+            body {
+                background-color: #ffffff;
+            }
+
+            #control-panel,
+            .word-toolbar,
+            .no-print-btn {
+                display: none !important;
+            }
+
+            #paper-container {
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100%;
+                display: block;
+            }
+
+            #paper {
+                box-shadow: none !important;
+                width: 100% !important;
+                min-height: 285mm !important;
+                padding: 5mm 10mm 8mm 10mm !important;
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
                 border-radius: 0;
             }
-            @page { size: A4 portrait; margin: 6mm; }
+
+            @page {
+                size: A4 portrait;
+                margin: 6mm;
+            }
         }
     </style>
 </head>
@@ -264,58 +480,82 @@
 
     <!-- اللوحة الجانبية (أدوات التحكم) -->
     <div id="control-panel" class="no-print-btn">
-        <div class="panel-section" style="text-align: center; background: none; border: none; padding-top: 0;">
-            <a href="admin.html" class="editor-btn" style="background-color: #CE1126; color: white; display: flex; text-decoration: none; padding: 12px; font-weight: bold; width: 100%;">🔙 العودة للوحة الإدارة</a>
-        </div>
+        
+        <div class="panel-inner">
+            <div class="mode-badge">🖨️ نسخة الطباعة الرسمية — أبيض وأسود</div>
 
-        <div class="panel-section">
-            <h3>🎛️ إدارة الوثيقة واللغة</h3>
-            <div class="btn-group">
-                <button onclick="setLanguage('ar')" class="editor-btn btn-lang active" id="btn-ar">العربية</button>
-                <button onclick="setLanguage('fr')" class="editor-btn btn-lang" id="btn-fr">Français</button>
-                <button onclick="setLanguage('en')" class="editor-btn btn-lang" id="btn-en">English</button>
-                <button onclick="setLanguage('bi')" class="editor-btn btn-lang" id="btn-bi" style="width: 100%;">مزدوج (عربي/فرنسي)</button>
+            <div class="panel-section" style="padding: 10px; background: none; border: none; margin-bottom: 10px;">
+                <a href="admin.html" class="editor-btn btn-back">🔙 العودة للوحة الإدارة</a>
+                <a href="editor_colored.html" class="editor-btn btn-switch">🎨 التبديل للنسخة الملونة (PDF / إيميل)</a>
             </div>
-            <div class="btn-group" style="margin-top: 15px;">
-                <button onclick="window.print()" class="editor-btn btn-primary" style="width: 100%;">🖨️ طباعة المستند / PDF</button>
-                <button onclick="exportToWord()" class="editor-btn btn-word" style="width: 100%;">📝 تصدير كملف Word</button>
+
+            <div class="panel-section">
+                <h3>🎛️ إدارة الوثيقة واللغة</h3>
+                <div class="btn-group">
+                    <button onclick="setLanguage('ar')" class="editor-btn btn-lang active" id="btn-ar">العربية</button>
+                    <button onclick="setLanguage('fr')" class="editor-btn btn-lang" id="btn-fr">Français</button>
+                    <button onclick="setLanguage('en')" class="editor-btn btn-lang" id="btn-en">English</button>
+                    <button onclick="setLanguage('bi')" class="editor-btn btn-lang" id="btn-bi" style="width: 100%;">مزدوج (عربي / فرنسي)</button>
+                </div>
+                <div class="btn-group" style="margin-top: 12px;">
+                    <button onclick="window.print()" class="editor-btn btn-primary" style="width: 100%;">🖨️ طباعة المستند / PDF</button>
+                    <button onclick="exportToWord()" class="editor-btn btn-word" style="width: 100%;">📝 تصدير كملف Word</button>
+                </div>
             </div>
-        </div>
 
+            
         <div class="panel-section">
-            <h3>📊 القوالب المستندية</h3>
-            <select class="editor-select" id="template-select" onchange="handleTemplateChange(this.value)">
-                <option value="">-- اختر تقرير أو مستند --</option>
-                <option value="attestation_birth">📜 إخراج قيد / شهادة ولادة (مزدوج)</option>
-                <option value="report_min_ar">📄 تقرير - معالي الوزير (عربي)</option>
-                <option value="report_min_fr">📄 Rapport - Ministre (Français)</option>
-                <option value="blank">📝 ورقة فارغة جديدة</option>
-            </select>
+            <h3>⚙️ خيارات الورقة للطباعة</h3>
+            <label class="toggle-row">
+                <input type="checkbox" id="toggle-watermark" checked onchange="toggleWatermark(this.checked)">
+                <span>إظهار العلامة المائية (أبيض وأسود)</span>
+            </label>
+            <label class="toggle-row">
+                <input type="checkbox" id="toggle-footer" onchange="toggleFooter(this.checked)">
+                <span>إظهار التذييل أسفل الورقة</span>
+            </label>
         </div>
 
-        <!-- قسم تعبئة إخراج القيد التلقائي -->
-        <div class="panel-section" id="quick-fill-section">
-            <h3>⚡ تعبئة إخراج القيد سريعاً</h3>
-            <input type="text" id="fill-name-ar" class="form-input" placeholder="الاسم والكنية (عربي)">
-            <input type="text" id="fill-name-fr" class="form-input" placeholder="Nom et Prénom (فرنسي)">
-            <input type="text" id="fill-dob" class="form-input" placeholder="تاريخ الولادة (مثال: 15/05/1990)">
-            <input type="text" id="fill-pob-ar" class="form-input" placeholder="مكان الولادة" value="دمشق - سورية">
-            <input type="text" id="fill-father-ar" class="form-input" placeholder="اسم الأب (عربي)">
-            <input type="text" id="fill-father-fr" class="form-input" placeholder="Nom du père (فرنسي)">
-            <input type="text" id="fill-mother-ar" class="form-input" placeholder="اسم الأم (عربي)">
-            <input type="text" id="fill-mother-fr" class="form-input" placeholder="Nom de la mère (فرنسي)">
-            <input type="text" id="fill-passport" class="form-input" placeholder="رقم جواز السفر">
-            <button onclick="applyQuickFill()" class="editor-btn btn-primary" style="width: 100%; margin-top: 10px; font-weight: bold; font-size: 14px;">✔️ توليد إخراج القيد</button>
+            <div class="panel-section">
+                <h3>📊 القوالب المستندية والبرقيات</h3>
+                <select class="editor-select" id="template-select" onchange="handleTemplateChange(this.value)">
+                    <option value="">-- اختر تقرير أو مستند --</option>
+                    <option value="attestation_birth">📜 إخراج قيد / شهادة ولادة (مزدوج)</option>
+                    <option value="report_min_ar">📄 تقرير - معالي الوزير (عربي)</option>
+                    <option value="report_min_fr">📄 Rapport - Ministre (Français)</option>
+                    <option value="cable_amb_ar">📡 برقية / رسالة رسمية - سعادة السفير (عربي)</option>
+                    <option value="cable_amb_fr">📡 Note / Lettre Officielle - Ambassadeur (Français)</option>
+                    <option value="official_note_ar">✉️ مذكرة رسمية / كتاب قنصلي (عربي)</option>
+                    <option value="blank">📝 ورقة فارغة جديدة</option>
+                </select>
+            </div>
+
+            <!-- قسم تعبئة إخراج القيد التلقائي -->
+            <div class="panel-section" id="quick-fill-section">
+                <h3>⚡ تعبئة إخراج القيد سريعاً</h3>
+                <input type="text" id="fill-name-ar" class="form-input" placeholder="الاسم والكنية (عربي)">
+                <input type="text" id="fill-name-fr" class="form-input" placeholder="Nom et Prénom (فرنسي)">
+                <input type="text" id="fill-dob" class="form-input" placeholder="تاريخ الولادة (مثال: 15/05/1990)">
+                <input type="text" id="fill-pob-ar" class="form-input" placeholder="مكان الولادة" value="دمشق - سورية">
+                <input type="text" id="fill-father-ar" class="form-input" placeholder="اسم الأب (عربي)">
+                <input type="text" id="fill-father-fr" class="form-input" placeholder="Nom du père (فرنسي)">
+                <input type="text" id="fill-mother-ar" class="form-input" placeholder="اسم الأم (عربي)">
+                <input type="text" id="fill-mother-fr" class="form-input" placeholder="Nom de la mère (فرنسي)">
+                <input type="text" id="fill-passport" class="form-input" placeholder="رقم جواز السفر">
+                <button onclick="applyQuickFill()" class="editor-btn btn-primary" style="width: 100%; margin-top: 6px; font-size: 14px;">✔️ توليد إخراج القيد</button>
+            </div>
         </div>
     </div>
 
     <!-- مساحة العمل والورقة -->
     <div id="paper-container">
-        
+
         <!-- شريط أدوات التنسيق العلوي -->
         <div class="word-toolbar no-print-btn">
             <select onchange="formatDoc('fontName', this.value); this.selectedIndex=0;">
                 <option value="">🔤 الخط</option>
+                <option value="Tajawal">Tajawal (عربي عصري)</option>
+                <option value="Amiri">Amiri (عربي رسمي)</option>
                 <option value="Times New Roman">Times New Roman</option>
                 <option value="Arial">Arial</option>
                 <option value="Tahoma">Tahoma</option>
@@ -332,9 +572,13 @@
             <button onclick="formatDoc('italic')" title="مائل"><i>I</i></button>
             <button onclick="formatDoc('underline')" title="تسطير"><u>U</u></button>
             <span class="tool-separator">|</span>
-            <button onclick="formatDoc('justifyLeft')" title="محاذاة لليسار">Left</button>
-            <button onclick="formatDoc('justifyCenter')" title="توسيط">Center</button>
-            <button onclick="formatDoc('justifyRight')" title="محاذاة لليمين">Right</button>
+            <button onclick="formatDoc('justifyRight')" title="محاذاة لليمين">يمين</button>
+            <button onclick="formatDoc('justifyCenter')" title="توسيط">توسيط</button>
+            <button onclick="formatDoc('justifyLeft')" title="محاذاة لليسار">يسار</button>
+            <button onclick="formatDoc('justifyFull')" title="ضبط النص">ضبط</button>
+            <span class="tool-separator">|</span>
+            <button onclick="formatDoc('insertUnorderedList')" title="قائمة نقطية">• قائمة</button>
+            <button onclick="formatDoc('insertOrderedList')" title="قائمة مرقمة">1. مرقمة</button>
             <span class="tool-separator">|</span>
             <button onclick="formatDoc('undo')" title="تراجع">↩️</button>
             <button onclick="formatDoc('redo')" title="إعادة">↪️</button>
@@ -342,25 +586,89 @@
 
         <!-- الورقة (A4) -->
         <div id="paper" class="rtl">
+            
+            <!-- العلامة المائية للطباعة (أبيض وأسود) -->
+            <img src="image_5321dee.png" alt="" id="paper-watermark" class="paper-watermark bw-watermark" contenteditable="false" onerror="this.onerror=null; this.src='Coat_of_Arms_of_Guinea.svg.webp';">
+
             <div class="letterhead-header" contenteditable="false">
-                <img src="IMG_20260615_123419.jpg" alt="Embassy Letterhead" id="header-image">
+                <img src="IMG_20260615_123419.jpg" alt="Embassy Letterhead" id="header-image" onerror="showFallbackHeader()">
+
+                <!-- ترويسة احتياطية تلقائية في حال عدم وجود صورة الترويسة في المجلد -->
+                <div id="fallback-letterhead" class="fallback-letterhead">
+                    <div class="col-fr">
+                        <b>Ambassade de la République de Guinée en Syrie</b><br>
+                        <i>Consulat Honoraire à Damas</i><br>
+                        Résidence Consulaire, Zemlka-Arbine - Main Road<br>
+                        Damascus - Syria<br>
+                        Email: conguineesyr@gmail.com | Tél: +963 933 227 700
+                    </div>
+                    <div class="col-emblem">
+                        <img src="Coat_of_Arms_of_Guinea.svg.webp" alt="Coat of Arms" style="filter: grayscale(100%);">
+                    </div>
+                    <div class="col-ar">
+                        <b>سفارة جمهورية غينيا بسورية</b><br>
+                        <b>القنصلية الفخرية</b><br>
+                        طريق عام زملكا عربين — بناء قنصلية غينيا<br>
+                        دمشق - سورية<br>
+                        هاتف: 700 227 933 963+ | بريد: conguineesyr@gmail.com
+                    </div>
+                </div>
+                
+                <!-- خط فاصل رسمي مزدوج للطباعة بالأبيض والأسود -->
+                <div class="bw-double-divider"></div>
             </div>
 
             <!-- جسم المستند -->
             <div class="document-body" contenteditable="true" onclick="clearPlaceholder()">
-                <p class="placeholder-text" style="color: #95a5a6; text-align: center; margin-top: 40px; font-size: 14pt;">أهلاً بك في محرر الوثائق؛ الرجاء اختيار قالب من اللوحة الجانبية، أو ابدأ الكتابة هنا...</p>
+                <p class="placeholder-text" style="color: #94a3b8; text-align: center; margin-top: 40px; font-size: 13.5pt;">أهلاً بك في محرر الوثائق؛ الرجاء اختيار قالب من اللوحة الجانبية، أو ابدأ الكتابة هنا...</p>
             </div>
 
             <!-- التوقيع الرسمي -->
-            <div id="signature-wrapper" class="signature-wrapper" contenteditable="false">
-                <div id="official-signature" class="signature-content">
+            <div id="signature-wrapper" class="signature-wrapper" contenteditable="true">
+                <div id="official-signature" class="signature-content"></div>
+            </div>
+
+            
+            <!-- تذييل الصفحة للطباعة بالأبيض والأسود -->
+            <div id="paper-footer" class="paper-footer bw-footer" contenteditable="false" style="display: none;">
+                <div style="border-top: 1.5px solid #222; margin-bottom: 5px;"></div>
+                <div class="footer-info">
+                    <span>Consulat Honoraire de la République de Guinée à Damas</span>
+                    <span>•</span>
+                    <span>conguineesyr@gmail.com</span>
+                    <span>•</span>
+                    <span dir="ltr">+963 933 227 700</span>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- السكربتات والأوامر البرمجية (بدون تعديل) -->
     <script>
+        function getTodayFormatted() {
+            const now = new Date();
+            const dd = String(now.getDate()).padStart(2, '0');
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const yyyy = now.getFullYear();
+            return dd + ' / ' + mm + ' / ' + yyyy;
+        }
+
+        function showFallbackHeader() {
+            const img = document.getElementById('header-image');
+            const fallback = document.getElementById('fallback-letterhead');
+            if (img) img.style.display = 'none';
+            if (fallback) fallback.style.display = 'flex';
+        }
+
+        function toggleWatermark(show) {
+            const wm = document.getElementById('paper-watermark');
+            if (wm) wm.style.display = show ? 'block' : 'none';
+        }
+
+        function toggleFooter(show) {
+            const footer = document.getElementById('paper-footer');
+            if (footer) footer.style.display = show ? 'block' : 'none';
+        }
+
         function setLanguage(lang) {
             var paper = document.getElementById('paper');
             var buttons = document.querySelectorAll('.btn-lang');
@@ -389,12 +697,12 @@
             } else if (lang === 'bi') {
                 paper.className = 'rtl';
                 paper.style.textAlign = 'right';
-                sigWrapper.style.textAlign = 'left'; 
+                sigWrapper.style.textAlign = 'left';
                 sigContent.innerHTML = 'Dr. Hassan Jawad / د. حسن جواد<br>Consul Honoraire / القنصل الفخري';
             }
         }
 
-        window.onload = function() {
+        window.onload = function () {
             setLanguage('ar');
         };
 
@@ -406,7 +714,9 @@
         function clearPlaceholder() {
             var body = document.querySelector('.document-body');
             var placeholder = body.querySelector('.placeholder-text');
-            if (placeholder) { body.innerHTML = '<p></p>'; }
+            if (placeholder) {
+                body.innerHTML = '<p><br></p>';
+            }
         }
 
         function generateAttestationHTML(data) {
@@ -485,24 +795,116 @@
             `;
         }
 
-        var templates = {
-            blank: { lang: 'ar', content: '<p></p>' },
-            attestation_birth: {
-                lang: 'bi',
-                content: generateAttestationHTML({})
-            },
-            report_min_ar: {
-                lang: 'ar',
-                content: '<table style="width: 100%; border: none; margin-bottom: 12px;"><tr><td style="text-align: right; font-size: 13px;"><b>الرقم:</b> Ref.N199/MIN</td><td style="text-align: left; font-size: 13px;"><b>التاريخ:</b> 31 / 07 / 2026</td></tr></table><div style="text-align: center; margin-bottom: 16px; line-height: 1.4;"><span style="font-size: 16px; font-weight: bold;">معالي الدكتور موريساندا كوياتي</span><br><span style="font-size: 14px; font-weight: bold;">وزير الشؤون الخارجية والاندماج الأفريقي والغينيين في الخارج</span></div><p><b>الموضوع: التقرير الدوري لأعمال القنصلية الفخرية لجمهورية غينيا بدمشق</b></p><p>نص التقرير يكتب هنا...</p>'
-            },
-            report_min_fr: {
-                lang: 'fr',
-                content: '<table style="width: 100%; border: none; margin-bottom: 12px;"><tr><td style="text-align: left; font-size: 13px;"><b>Réf:</b> N199/MIN</td><td style="text-align: right; font-size: 13px;"><b>Date:</b> 31 / 07 / 2026</td></tr></table><div style="text-align: center; margin-bottom: 16px; line-height: 1.4;"><span style="font-size: 16px; font-weight: bold;">S.E. Dr. Morissanda Kouyaté</span><br><span style="font-size: 14px; font-weight: bold;">Ministre des Affaires Etrangères, de l\'Intégration Africaine et des Guinéens établis à l\'Etranger</span></div><p><b>Objet: Rapport Périodique...</b></p><p>Le contenu du rapport est écrit ici...</p>'
-            }
-        };
+        function getTemplates() {
+            const today = getTodayFormatted();
+            return {
+                blank: {
+                    lang: 'ar',
+                    content: '<p><br></p>'
+                },
+                attestation_birth: {
+                    lang: 'bi',
+                    content: generateAttestationHTML({})
+                },
+                report_min_ar: {
+                    lang: 'ar',
+                    content: `
+                        <table style="width: 100%; border: none; margin-bottom: 14px;">
+                            <tr>
+                                <td style="text-align: right; font-size: 13px;"><b>الرقم:</b> Ref. N° ___ /MIN</td>
+                                <td style="text-align: left; font-size: 13px;"><b>التاريخ:</b> ${today}</td>
+                            </tr>
+                        </table>
+                        <div style="text-align: center; margin-bottom: 18px; line-height: 1.5;">
+                            <span style="font-size: 16px; font-weight: bold;">معالي الدكتور موريساندا كوياتي</span><br>
+                            <span style="font-size: 14px; font-weight: bold;">وزير الشؤون الخارجية والاندماج الأفريقي والغينيين في الخارج</span>
+                        </div>
+                        <p><b>الموضوع: التقرير الدوري لأعمال القنصلية الفخرية لجمهورية غينيا بدمشق</b></p>
+                        <p>تحية طيبة وبعد،</p>
+                        <p>نص التقرير يكتب هنا...</p>
+                    `
+                },
+                report_min_fr: {
+                    lang: 'fr',
+                    content: `
+                        <table style="width: 100%; border: none; margin-bottom: 14px;">
+                            <tr>
+                                <td style="text-align: left; font-size: 13px;"><b>Réf:</b> N° ___ /MIN</td>
+                                <td style="text-align: right; font-size: 13px;"><b>Date:</b> ${today}</td>
+                            </tr>
+                        </table>
+                        <div style="text-align: center; margin-bottom: 18px; line-height: 1.5;">
+                            <span style="font-size: 16px; font-weight: bold;">S.E. Dr. Morissanda Kouyaté</span><br>
+                            <span style="font-size: 14px; font-weight: bold;">Ministre des Affaires Étrangères, de l'Intégration Africaine et des Guinéens Établis à l'Étranger</span>
+                        </div>
+                        <p><b>Objet : Rapport Périodique des activités du Consulat Honoraire de la République de Guinée à Damas</b></p>
+                        <p>Excellence Monsieur le Ministre,</p>
+                        <p>Le contenu du rapport est écrit ici...</p>
+                    `
+                },
+                cable_amb_ar: {
+                    lang: 'ar',
+                    content: `
+                        <table style="width: 100%; border: none; margin-bottom: 14px;">
+                            <tr>
+                                <td style="text-align: right; font-size: 13px;"><b>المرجع:</b> Ref. N° ___ /AMB</td>
+                                <td style="text-align: left; font-size: 13px;"><b>دمشق في:</b> ${today}</td>
+                            </tr>
+                        </table>
+                        <div style="text-align: center; margin-bottom: 18px; line-height: 1.5;">
+                            <span style="font-size: 16px; font-weight: bold;">سعادة سفير جمهورية غينيا لدى جمهورية مصر العربية</span><br>
+                            <span style="font-size: 13.5px; color: #475569;">المحترم</span>
+                        </div>
+                        <p><b>الموضوع: </b>..................................................................</p>
+                        <p>تهدي القنصلية الفخرية لجمهورية غينيا في دمشق أطيب تحياتها إلى سعادة السفير الموقر، وتتشرف بإحاطة سعادتكم علماً بما يلي:</p>
+                        <p>نص البرقية أو الرسالة يكتب هنا...</p>
+                        <p>وتفضلوا بقبول فائق الاحترام والتقدير.</p>
+                    `
+                },
+                cable_amb_fr: {
+                    lang: 'fr',
+                    content: `
+                        <table style="width: 100%; border: none; margin-bottom: 14px;">
+                            <tr>
+                                <td style="text-align: left; font-size: 13px;"><b>Réf :</b> N° ___ /AMB</td>
+                                <td style="text-align: right; font-size: 13px;"><b>Damas, le :</b> ${today}</td>
+                            </tr>
+                        </table>
+                        <div style="text-align: center; margin-bottom: 18px; line-height: 1.5;">
+                            <span style="font-size: 16px; font-weight: bold;">Son Excellence Monsieur l'Ambassadeur de la République de Guinée au Caire</span>
+                        </div>
+                        <p><b>Objet : </b>..................................................................</p>
+                        <p>Excellence Monsieur l'Ambassadeur,</p>
+                        <p>Le Consulat Honoraire de la République de Guinée à Damas présente ses compliments les plus distingués à Votre Excellence et a l'honneur de porter à votre haute attention ce qui suit :</p>
+                        <p>Rédigez le contenu de la correspondance ici...</p>
+                        <p>Veuillez agréer, Excellence Monsieur l'Ambassadeur, l'expression de ma très haute considération.</p>
+                    `
+                },
+                official_note_ar: {
+                    lang: 'ar',
+                    content: `
+                        <table style="width: 100%; border: none; margin-bottom: 14px;">
+                            <tr>
+                                <td style="text-align: right; font-size: 13px;"><b>الرقم:</b> Ref. N° ___</td>
+                                <td style="text-align: left; font-size: 13px;"><b>التاريخ:</b> ${today}</td>
+                            </tr>
+                        </table>
+                        <div style="text-align: center; margin-bottom: 18px;">
+                            <span style="font-size: 16px; font-weight: bold; text-decoration: underline;">مذكرة رسمية</span>
+                        </div>
+                        <p><b>إلى: </b>..................................................................</p>
+                        <p><b>الموضوع: </b>..................................................................</p>
+                        <p>تهدي القنصلية الفخرية لجمهورية غينيا في دمشق أطيب تحياتها، وتتشرف بطلب / إعلامكم بما يلي:</p>
+                        <p>اكتب نص المذكرة هنا...</p>
+                        <p>وتغتنم القنصلية هذه المناسبة لتجدد لكم فائق التقدير والاحترام.</p>
+                    `
+                }
+            };
+        }
 
         function handleTemplateChange(val) {
             if (!val) return;
+            var templates = getTemplates();
             var tmpl = templates[val];
             if (tmpl) {
                 setLanguage(tmpl.lang);
@@ -529,18 +931,26 @@
         }
 
         function exportToWord() {
-            var header = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>Export Document</title></head><body>";
+            var paperEl = document.getElementById("paper");
+            var clone = paperEl.cloneNode(true);
+            // إزالة العلامة المائية في التصدير لـ Word لتجنب تداخلها مع النص
+            var wm = clone.querySelector('#paper-watermark');
+            if (wm) wm.remove();
+
+            var dir = paperEl.classList.contains('ltr') ? 'ltr' : 'rtl';
+            var header = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>Consular Document</title><style>body{font-family: Arial, Tahoma, sans-serif; direction:" + dir + "; font-size:11.5pt; line-height:1.5;} table{border-collapse:collapse; width:100%;}</style></head><body>";
             var footer = "</body></html>";
-            
-            var sourceHTML = header + document.getElementById("paper").innerHTML + footer;
-            
-            var source = 'data:application/vnd.ms-word;charset=utf-8,' + encodeURIComponent(sourceHTML);
+
+            var sourceHTML = header + clone.innerHTML + footer;
+            var blob = new Blob(['\ufeff', sourceHTML], { type: 'application/msword;charset=utf-8' });
+            var url = URL.createObjectURL(blob);
             var fileDownload = document.createElement("a");
             document.body.appendChild(fileDownload);
-            fileDownload.href = source;
-            fileDownload.download = 'Document_Consulaire.doc';
+            fileDownload.href = url;
+            fileDownload.download = 'Document_Consulaire_BW.doc';
             fileDownload.click();
             document.body.removeChild(fileDownload);
+            URL.revokeObjectURL(url);
         }
     </script>
 </body>
